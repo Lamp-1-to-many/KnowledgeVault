@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#4f46e5" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -428,6 +428,94 @@
       color: #8b7b5c;
       border-right-color: #d6c8a8;
     }
+    /* Bulletproof Mobile Floating Bottom Bar & FAB (Prevents stretching/clipping on mobile) */
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    main#app-main {
+      width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+      padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 768px) {
+      main#app-main {
+        padding-bottom: 2rem;
+      }
+    }
+    #mobile-bottom-nav {
+      position: fixed !important;
+      left: 0.75rem !important;
+      right: 0.75rem !important;
+      bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+      width: auto !important;
+      max-width: calc(100vw - 1.5rem) !important;
+      margin: 0 auto !important;
+      box-sizing: border-box !important;
+      z-index: 35 !important;
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      align-items: center;
+      gap: 0.125rem;
+      border-radius: 1.15rem !important;
+      padding: 0.375rem !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+    }
+    #mobile-bottom-nav .nav-btn {
+      min-width: 0 !important;
+      width: 100%;
+      overflow: hidden;
+    }
+    #mobile-bottom-nav .nav-btn span {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] #mobile-bottom-nav {
+      background: rgba(15, 23, 42, 0.88) !important;
+      border-color: rgba(51, 65, 85, 0.85) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+    }
+    html[data-theme="sepia"] #mobile-bottom-nav {
+      background: rgba(251, 247, 237, 0.92) !important;
+      border-color: rgba(214, 200, 168, 0.9) !important;
+    }
+    @media (min-width: 768px) {
+      #mobile-bottom-nav {
+        display: none !important;
+      }
+    }
+    #bottom-right-actions {
+      position: fixed !important;
+      right: 1rem !important;
+      bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 36 !important;
+    }
+    @media (min-width: 768px) {
+      #bottom-right-actions {
+        right: 1.5rem !important;
+        bottom: 1.5rem !important;
+      }
+    }
+    /* Translucent Frosted Glass Effect on App Logo */
+    .kv-logo-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+    html[data-theme="dark"] .kv-logo-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 100%) !important;
+      border-color: rgba(255, 255, 255, 0.28) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.28) !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -442,7 +530,7 @@
             </svg>
           </button>
           <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none">
-          <div class="w-10 h-10 rounded-2xl bg-white/75 backdrop-blur-md border border-slate-200/80 shadow-xs p-0.5 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-2xl kv-logo-glass p-0.5 flex items-center justify-center shrink-0">
             <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="kvArtGreen" x1="11" y1="13" x2="32" y2="32" gradientUnits="userSpaceOnUse">
@@ -463,10 +551,10 @@
                 </linearGradient>
               </defs>
               <!-- Four interlocking artistic knowledge ribbons -->
-              <path d="M32 32C24 24 10 22 11 13C22 9 32 16 32 32Z" fill="url(#kvArtGreen)" fill-opacity="0.94"/>
-              <path d="M32 32C40 24 54 22 53 13C42 9 32 16 32 32Z" fill="url(#kvArtOrange)" fill-opacity="0.94"/>
-              <path d="M32 32C24 40 10 42 11 51C22 55 32 48 32 32Z" fill="url(#kvArtBlue)" fill-opacity="0.95"/>
-              <path d="M32 32C40 40 54 42 53 51C42 55 32 48 32 32Z" fill="url(#kvArtYellow)" fill-opacity="0.94"/>
+              <path d="M32 32C24 24 10 22 11 13C22 9 32 16 32 32Z" fill="url(#kvArtGreen)" fill-opacity="0.84"/>
+              <path d="M32 32C40 24 54 22 53 13C42 9 32 16 32 32Z" fill="url(#kvArtOrange)" fill-opacity="0.84"/>
+              <path d="M32 32C24 40 10 42 11 51C22 55 32 48 32 32Z" fill="url(#kvArtBlue)" fill-opacity="0.86"/>
+              <path d="M32 32C40 40 54 42 53 51C42 55 32 48 32 32Z" fill="url(#kvArtYellow)" fill-opacity="0.84"/>
               <!-- Translucent inner petal highlights -->
               <path d="M32 32C22 27 14 22 14 14C22 13 29 21 32 32Z" fill="#ffffff" fill-opacity="0.22"/>
               <path d="M32 32C42 27 50 22 50 14C42 13 35 21 32 32Z" fill="#ffffff" fill-opacity="0.22"/>
