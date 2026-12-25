@@ -424,6 +424,49 @@
     html[data-theme="dark"] .text-blue-700 {
       color: #93c5fd !important;
     }
+    .kv-tomato-icon {
+      background: linear-gradient(135deg, #ff6347 0%, #dc2626 100%);
+    }
+    .kv-tomato-btn {
+      background-color: #e64a33;
+      color: #ffffff;
+    }
+    .kv-tomato-btn:hover {
+      background-color: #cc3d28;
+    }
+    .kv-tomato-soft {
+      background-color: #fff2ef;
+      color: #c83220;
+      border-color: #ffcfc6;
+    }
+    .kv-tomato-text {
+      color: #d63b26;
+    }
+    .kv-tomato-border {
+      border-color: #ffcfc6;
+    }
+    .kv-tomato-border-hover:hover {
+      border-color: #ff6347;
+    }
+    .kv-tomato-ring:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(255, 99, 71, 0.45);
+      border-color: #ff6347;
+    }
+    .kv-tomato-bar {
+      background: linear-gradient(90deg, #ff6347 0%, #e11d48 100%);
+    }
+    html[data-theme="dark"] .kv-tomato-soft {
+      background-color: rgba(255, 99, 71, 0.16) !important;
+      color: #ffb4a6 !important;
+      border-color: rgba(255, 99, 71, 0.35) !important;
+    }
+    html[data-theme="dark"] .kv-tomato-text {
+      color: #ff9c8a !important;
+    }
+    html[data-theme="dark"] .kv-tomato-border {
+      border-color: rgba(255, 99, 71, 0.35) !important;
+    }
     html[data-theme="dark"] .bg-yellow-50,
     html[data-theme="dark"] .bg-yellow-50\/70 {
       background-color: rgba(202, 138, 4, 0.18) !important;
@@ -727,6 +770,10 @@
           <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 shrink-0"></span>
           <span>Add Notes</span>
         </button>
+        <button type="button" id="fab-add-list" class="w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-[#fff2ef] hover:text-[#c83220] flex items-center gap-2.5 text-left">
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:#ff5a3d"></span>
+          <span>Add To List</span>
+        </button>
       </div>
       <button type="button" id="fab-toggle-btn" class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-[0_8px_24px_rgba(79,70,229,0.35)] flex items-center justify-center" aria-label="Add Question or Bulk Import">
         <svg id="fab-plus-icon" class="w-7 h-7 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
@@ -752,7 +799,8 @@
       FLASHCARDS: 'kv_flashcards_v1',
       FLASHCARD_META: 'kv_flashcard_meta_v1',
       DICTIONARY: 'kv_dictionary_v1',
-      NOTES: 'kv_notes_v1'
+      NOTES: 'kv_notes_v1',
+      MEDIA_LISTS: 'kv_media_lists_v1'
     };
 
     const KV_IDB_NAME = 'KnowledgeVaultDB';
@@ -1136,6 +1184,89 @@
         safeSave(STORAGE_KEYS.NOTES, DEFAULT_NOTES);
         return JSON.parse(JSON.stringify(DEFAULT_NOTES));
       })(),
+      mediaLists: safeLoad(STORAGE_KEYS.MEDIA_LISTS, null) ?? (() => {
+        const defaults = [
+          {
+            id: 'ml_sample_read_1',
+            listType: 'reading',
+            subtype: 'Book',
+            title: 'Atomic Habits',
+            creator: 'James Clear',
+            collection: 'Self-Improvement',
+            year: '2018',
+            genre: 'Productivity',
+            status: 'in_progress',
+            progress: 142,
+            total: 320,
+            unit: 'pages',
+            rating: 5,
+            favorite: true,
+            tags: ['habits', 'nonfiction'],
+            link: '',
+            notes: 'Small daily improvements compound into remarkable results over time.',
+            startedAt: '2026-12-01',
+            finishedAt: '',
+            createdAt: Date.now() - 86400000 * 5,
+            updatedAt: Date.now() - 86400000 * 1
+          },
+          {
+            id: 'ml_sample_watch_1',
+            listType: 'watching',
+            subtype: 'Series',
+            title: 'Cosmos: A Spacetime Odyssey',
+            creator: 'Neil deGrasse Tyson',
+            collection: 'Science Documentary',
+            year: '2014',
+            genre: 'Science',
+            status: 'in_progress',
+            progress: 5,
+            total: 13,
+            unit: 'episodes',
+            rating: 5,
+            favorite: true,
+            tags: ['astronomy', 'documentary'],
+            link: '',
+            notes: 'Inspiring visual journey through physics, biology, and the history of science.',
+            startedAt: '2026-12-05',
+            finishedAt: '',
+            createdAt: Date.now() - 86400000 * 4,
+            updatedAt: Date.now() - 86400000 * 2
+          },
+          {
+            id: 'ml_sample_listen_1',
+            listType: 'listening',
+            subtype: 'Podcast',
+            title: 'Science of Focus & Memory',
+            creator: 'Huberman Lab',
+            collection: 'Neuroscience Series',
+            year: '2025',
+            genre: 'Education',
+            status: 'planned',
+            progress: 0,
+            total: 110,
+            unit: 'mins',
+            rating: 4,
+            favorite: false,
+            tags: ['focus', 'study'],
+            link: '',
+            notes: 'Protocols for deep focus, spaced repetition, and sleep-dependent memory consolidation.',
+            startedAt: '',
+            finishedAt: '',
+            createdAt: Date.now() - 86400000 * 3,
+            updatedAt: Date.now() - 86400000 * 3
+          }
+        ];
+        safeSave(STORAGE_KEYS.MEDIA_LISTS, defaults);
+        return defaults;
+      })(),
+      mediaUI: {
+        search: '',
+        status: 'ALL',
+        subtype: 'ALL',
+        sort: 'updated'
+      },
+      activeMediaItemId: null,
+      activeMediaListType: 'reading',
 
       // Flashcards Bank UI state
       fcFilterSubject: 'ALL',
@@ -1562,20 +1693,27 @@
 
     function openEncryptedBackupModal(initialType = 'full_vault') {
       const typeOptions = [
-        { val: 'full_vault', label: 'Full KnowledgeVault (All Modules)' },
+        { val: 'full_vault', label: 'Full KnowledgeVault (All Modules & Lists)' },
         { val: 'questions', label: 'MCQs — Question Bank' },
         { val: 'exams', label: 'Exam History' },
         { val: 'flashcards', label: 'Flashcards' },
         { val: 'dictionary', label: 'Dictionary Words' },
-        { val: 'notepad', label: 'Notepad Notes' }
+        { val: 'notepad', label: 'Notepad Notes' },
+        { val: 'reading', label: 'Reading List' },
+        { val: 'watching', label: 'Watching List' },
+        { val: 'listening', label: 'Listening List' }
       ];
+      const getListCount = (lt) => (state.mediaLists || []).filter((x) => x.listType === lt).length;
       const getSummaryText = (t) => {
-        if (t === 'full_vault') return `${state.questions.length} MCQs, ${state.examHistory.length} exams, ${state.flashcards.length} flashcards, ${state.dictionary.length} words, and ${state.notes.length} notes`;
+        if (t === 'full_vault') return `${state.questions.length} MCQs, ${state.examHistory.length} exams, ${state.flashcards.length} flashcards, ${state.dictionary.length} words, ${state.notes.length} notes, ${getListCount('reading')} reading, ${getListCount('watching')} watching, and ${getListCount('listening')} listening items`;
         if (t === 'questions') return `${state.questions.length} MCQ question(s)`;
         if (t === 'exams') return `${state.examHistory.length} exam record(s)`;
         if (t === 'flashcards') return `${state.flashcards.length} flashcard(s)`;
         if (t === 'dictionary') return `${state.dictionary.length} dictionary word(s)`;
         if (t === 'notepad') return `${state.notes.length} note(s)`;
+        if (t === 'reading') return `${getListCount('reading')} reading list item(s)`;
+        if (t === 'watching') return `${getListCount('watching')} watching list item(s)`;
+        if (t === 'listening') return `${getListCount('listening')} listening list item(s)`;
         return 'selected data';
       };
 
@@ -1644,13 +1782,17 @@
               flashcards: state.flashcards,
               flashcardMeta: state.flashcardMeta,
               dictionary: state.dictionary,
-              notes: state.notes
+              notes: state.notes,
+              mediaLists: state.mediaLists || []
             };
           } else if (chosenType === 'questions') payload = state.questions;
           else if (chosenType === 'exams') payload = state.examHistory;
           else if (chosenType === 'flashcards') payload = state.flashcards;
           else if (chosenType === 'dictionary') payload = state.dictionary;
           else if (chosenType === 'notepad') payload = state.notes;
+          else if (chosenType === 'reading' || chosenType === 'watching' || chosenType === 'listening') {
+            payload = (state.mediaLists || []).filter((x) => x.listType === chosenType);
+          }
 
           const envelope = await encryptPayload(payload, p1, chosenType);
           const dateStr = new Date().toISOString().slice(0, 10);
@@ -1685,7 +1827,10 @@
         exams: 'Restore Encrypted Exam History',
         flashcards: 'Restore Encrypted Flashcards',
         dictionary: 'Restore Encrypted Dictionary',
-        notepad: 'Restore Encrypted Notepad'
+        notepad: 'Restore Encrypted Notepad',
+        reading: 'Restore Encrypted Reading List',
+        watching: 'Restore Encrypted Watching List',
+        listening: 'Restore Encrypted Listening List'
       };
       openModal(`
         <div class="p-6">
@@ -1693,7 +1838,7 @@
             <h3 class="text-lg font-bold text-slate-900">${titleMap[expectedType] || 'Restore Encrypted Backup'}</h3>
             <button id="rst-close" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
           </div>
-          <p class="text-xs text-slate-500 mb-3">Supports Full KnowledgeVault backups as well as individual ExamVault, Flashcards, Dictionary, or Notepad encrypted files.</p>
+          <p class="text-xs text-slate-500 mb-3">Supports Full KnowledgeVault backups as well as individual MCQs, Exams, Flashcards, Dictionary, Notepad, Reading, Watching, or Listening encrypted files.</p>
           <div class="space-y-3.5">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Select Backup File (.enc.json / .json)</label>
@@ -1758,12 +1903,17 @@
               if (restored.flashcardMeta) state.flashcardMeta = restored.flashcardMeta;
               if (Array.isArray(restored.dictionary)) state.dictionary = restored.dictionary;
               if (Array.isArray(restored.notes)) state.notes = restored.notes;
+              if (Array.isArray(restored.mediaLists)) state.mediaLists = restored.mediaLists;
             } else {
               if (Array.isArray(restored.questions)) mergeById(state.questions, restored.questions);
               if (Array.isArray(restored.examHistory)) mergeById(state.examHistory, restored.examHistory);
               if (Array.isArray(restored.flashcards)) mergeById(state.flashcards, restored.flashcards);
               if (Array.isArray(restored.dictionary)) mergeById(state.dictionary, restored.dictionary);
               if (Array.isArray(restored.notes)) mergeById(state.notes, restored.notes);
+              if (Array.isArray(restored.mediaLists)) {
+                if (!Array.isArray(state.mediaLists)) state.mediaLists = [];
+                mergeById(state.mediaLists, restored.mediaLists);
+              }
             }
             safeSave(STORAGE_KEYS.QUESTIONS, state.questions);
             safeSave(STORAGE_KEYS.HISTORY, state.examHistory);
@@ -1771,6 +1921,7 @@
             safeSave(STORAGE_KEYS.FLASHCARD_META, state.flashcardMeta);
             safeSave(STORAGE_KEYS.DICTIONARY, state.dictionary);
             safeSave(STORAGE_KEYS.NOTES, state.notes);
+            safeSave(STORAGE_KEYS.MEDIA_LISTS, state.mediaLists || []);
             closeModal();
             showToast('Full KnowledgeVault backup restored!', 'success');
             renderApp();
@@ -1813,6 +1964,18 @@
             else mergeById(state.notes, restored);
             safeSave(STORAGE_KEYS.NOTES, state.notes);
             showToast(`Restored ${restored.length} note(s).`, 'success');
+          } else if (detectedType === 'reading' || detectedType === 'watching' || detectedType === 'listening') {
+            if (!Array.isArray(state.mediaLists)) state.mediaLists = [];
+            const normalized = restored.filter(Boolean).map((it) => ({ ...it, listType: it.listType || detectedType }));
+            if (mode === 'replace') {
+              const others = state.mediaLists.filter((x) => x.listType !== detectedType);
+              state.mediaLists = [...normalized, ...others];
+            } else {
+              mergeById(state.mediaLists, normalized);
+            }
+            safeSave(STORAGE_KEYS.MEDIA_LISTS, state.mediaLists);
+            const label = detectedType.charAt(0).toUpperCase() + detectedType.slice(1) + ' List';
+            showToast(`Restored ${normalized.length} ${label} item(s).`, 'success');
           } else {
             throw new Error('Unknown backup type in file.');
           }
@@ -4736,7 +4899,7 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
           <!-- Hero Header -->
           <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-7 text-white shadow-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold tracking-wide">Version 2.6.0 &bull; Offline &amp; PWA Ready</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold tracking-wide">Version 2.7.0 &bull; Offline &amp; PWA Ready</span>
               <span class="text-xs text-indigo-200">Android Installable &bull; IndexedDB Local Storage</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">About KnowledgeVault &amp; User Guide</h1>
@@ -4778,11 +4941,11 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
-              <h2 class="font-bold text-slate-900">3. Modules Hub, Tools &amp; Question Paper PDF</h2>
+              <h2 class="font-bold text-slate-900">3. Modules Hub, Tools &amp; Personal Lists</h2>
               <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1.5">
-                <li><strong>All Modules:</strong> Clean overview of MCQs, Flashcards, Dictionary, and Notepad with live item counts.</li>
-                <li><strong>Create Question Paper (PDF) &amp; OMR Sheet:</strong> Build printable 1- or 2-column A4/Letter PDF question papers from MCQs with institution headers, instructions, shuffle, answer keys, detailed solutions, and custom single-page <strong>OMR Sheets</strong>.</li>
-                <li><strong>Full-Page Bulk Edit &amp; Duplicates:</strong> Manage items in bulk and detect exact duplicates or near-similar items (&ge;55% match) for one-click cleanup.</li>
+                <li><strong>Create Question Paper (PDF) &amp; OMR Sheet:</strong> Build printable 1- or 2-column A4/Letter PDF question papers from MCQs with answer keys, detailed solutions, and custom single-page <strong>OMR Sheets</strong> (action buttons at bottom of the page).</li>
+                <li><strong>Reading, Watching &amp; Listening Lists (Tomato Red):</strong> Track books/magazines/comics, movies/series/videos, and songs/music/audiobooks/podcasts with status pills, progress bars, 5-star ratings, favorites, notes, and individual full-page item views.</li>
+                <li><strong>Quick Shortcuts &amp; Unified Add:</strong> Launch all modules and list tools from the Home hero card, and use <strong>Add To List</strong> in the floating <strong>+</strong> menu to add items to any of the three lists from one screen.</li>
               </ul>
             </div>
 
@@ -5033,6 +5196,44 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
                 </div>
               </button>
             </div>
+
+            <!-- Tomato Red List Tool Shortcuts -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-sm mx-auto pt-1 border-t border-white/10">
+              <button type="button" data-home-shortcut="reading_list" class="home-mod-shortcut group flex flex-col items-center gap-2 focus:outline-none pt-3">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 kv-tomato-icon rounded-2xl text-white flex items-center justify-center shadow-lg ring-1 ring-white/20 group-hover:scale-105 transition-transform" style="width:3.25rem;height:3.25rem;">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <div class="text-center leading-tight">
+                  <div class="text-xs font-semibold text-white">Reading</div>
+                </div>
+              </button>
+
+              <button type="button" data-home-shortcut="watching_list" class="home-mod-shortcut group flex flex-col items-center gap-2 focus:outline-none pt-3">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 kv-tomato-icon rounded-2xl text-white flex items-center justify-center shadow-lg ring-1 ring-white/20 group-hover:scale-105 transition-transform" style="width:3.25rem;height:3.25rem;">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <rect x="3" y="5" width="18" height="14" rx="3" stroke-width="2.1" />
+                  </svg>
+                </div>
+                <div class="text-center leading-tight">
+                  <div class="text-xs font-semibold text-white">Watching</div>
+                </div>
+              </button>
+
+              <button type="button" data-home-shortcut="listening_list" class="home-mod-shortcut group flex flex-col items-center gap-2 focus:outline-none pt-3">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 kv-tomato-icon rounded-2xl text-white flex items-center justify-center shadow-lg ring-1 ring-white/20 group-hover:scale-105 transition-transform" style="width:3.25rem;height:3.25rem;">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13a9 9 0 0118 0" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2h-1a1 1 0 01-1-1v-4a1 1 0 011-1h3v4zM3 15a2 2 0 002 2h1a1 1 0 001-1v-4a1 1 0 00-1-1H3v4z" />
+                  </svg>
+                </div>
+                <div class="text-center leading-tight">
+                  <div class="text-xs font-semibold text-white">Listening</div>
+                </div>
+              </button>
+            </div>
           </section>
 
           <!-- Study Pulse & Vault Metrics -->
@@ -5206,6 +5407,65 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
             </div>
           </section>
 
+          <!-- Dynamic List Tool Cards (Reading, Watching, Listening) -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${['reading', 'watching', 'listening'].map((lt) => {
+              const lm = KV_LIST_META[lt];
+              const listItems = (state.mediaLists || []).filter((x) => x.listType === lt);
+              const activeCnt = listItems.filter((x) => x.status === 'in_progress').length;
+              const doneCnt = listItems.filter((x) => x.status === 'completed').length;
+              const prioritized = [...listItems].sort((a, b) => {
+                const rank = (s) => (s === 'in_progress' ? 0 : s === 'planned' ? 1 : s === 'on_hold' ? 2 : s === 'completed' ? 3 : 4);
+                const diff = rank(a.status) - rank(b.status);
+                if (diff !== 0) return diff;
+                return (b.updatedAt || 0) - (a.updatedAt || 0);
+              }).slice(0, 2);
+
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2 shrink-0">
+                    <div>
+                      <h2 class="font-bold text-base text-slate-900 leading-none">${lm.title}</h2>
+                      <p class="text-[11px] font-medium text-slate-400 mt-1">${activeCnt} active &bull; ${doneCnt} done &bull; ${listItems.length} total</p>
+                    </div>
+                    <button type="button" data-home-list-open="${lm.route}" class="home-list-all-btn text-xs font-semibold kv-tomato-text hover:underline inline-flex items-center gap-0.5 shrink-0">
+                      <span>View All</span>
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                  </div>
+
+                  ${prioritized.length === 0 ? `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">
+                      No items in ${lm.shortTitle} yet. Use <strong>+ Add To List</strong> to add one.
+                    </div>
+                  ` : `
+                    <div class="divide-y divide-slate-100">
+                      ${prioritized.map((it) => {
+                        const hasTotal = it.total > 0;
+                        const pct = hasTotal ? Math.min(100, Math.round((it.progress / it.total) * 100)) : 0;
+                        return `
+                          <button type="button" data-home-ml-item="${escapeHtml(it.id)}" data-home-ml-type="${lt}" class="home-ml-item-btn w-full py-2.5 text-left hover:bg-slate-50/70 rounded-lg transition-colors space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="font-semibold text-sm text-slate-900 truncate indic-safe">${escapeHtml(it.title)}</span>
+                              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${kvMediaStatusBadgeClass(it.status)}">${kvMediaStatusLabel(lt, it.status)}</span>
+                            </div>
+                            ${it.creator ? `<div class="text-xs text-slate-400 truncate">${escapeHtml(it.creator)}</div>` : ''}
+                            ${hasTotal ? `
+                              <div class="flex items-center gap-2">
+                                <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full kv-tomato-bar rounded-full" style="width:${pct}%"></div></div>
+                                <span class="text-[10px] font-bold kv-tomato-text tabular-nums shrink-0">${pct}%</span>
+                              </div>
+                            ` : ''}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </section>
+
           <!-- Home Page Footer -->
           <footer class="pt-4 border-t border-slate-200/80 flex items-center justify-center text-xs text-slate-500">
             <div class="flex flex-wrap items-center justify-center gap-2">
@@ -5213,7 +5473,7 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
               <span>&bull;</span>
               <span>MCQs, Flashcards, Dictionary &amp; Notepad</span>
               <span>&bull;</span>
-              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">v2.6.0 Offline &amp; PWA</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">v2.7.0 Offline &amp; PWA</span>
             </div>
           </footer>
         </div>
@@ -5274,6 +5534,19 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
           pushAppHistory('exam');
           renderApp(true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      main.querySelectorAll('.home-list-all-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mediaUI = { search: '', status: 'ALL', subtype: 'ALL', sort: 'updated' };
+          navigateTo(btn.dataset.homeListOpen);
+        });
+      });
+      main.querySelectorAll('.home-ml-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeMediaItemId = btn.dataset.homeMlItem;
+          state.activeMediaListType = btn.dataset.homeMlType;
+          navigateTo('media_detail');
         });
       });
     }
@@ -5508,6 +5781,30 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
           downloadCsvFile(lines.join('\n'), `knowledgevault-exams-${dateStr}.csv`);
         }
         showToast(`Exported exam history as ${format.toUpperCase()}.`, 'success');
+      } else if (mod === 'reading' || mod === 'watching' || mod === 'listening') {
+        const listItems = (state.mediaLists || []).filter((x) => x.listType === mod);
+        const label = mod.charAt(0).toUpperCase() + mod.slice(1) + ' List';
+        if (!listItems.length) { showToast(`No ${label} items to export.`, 'warning'); return; }
+        if (format === 'json') {
+          downloadJsonFile(listItems, `knowledgevault-${mod}-list-${dateStr}.json`);
+        } else {
+          const lines = ['id,listType,subtype,title,creator,collection,status,progress,total,unit,genre,year,rating,favorite,tags,link,notes,startedAt,finishedAt,createdAt,updatedAt,historyCount'];
+          listItems.forEach((it) => {
+            lines.push([
+              it.id || '', it.listType || mod, it.subtype || '', it.title || '',
+              it.creator || '', it.collection || '', it.status || '',
+              it.progress ?? 0, it.total ?? 0, it.unit || '',
+              it.genre || '', it.year || '', it.rating ?? 0,
+              it.favorite ? 'true' : 'false', (it.tags || []).join(';'),
+              it.link || '', it.notes || '', it.startedAt || '', it.finishedAt || '',
+              it.createdAt ? new Date(it.createdAt).toISOString() : '',
+              it.updatedAt ? new Date(it.updatedAt).toISOString() : '',
+              Array.isArray(it.history) ? it.history.length : 0
+            ].map(esc).join(','));
+          });
+          downloadCsvFile(lines.join('\n'), `knowledgevault-${mod}-list-${dateStr}.csv`);
+        }
+        showToast(`Exported ${label} as ${format.toUpperCase()}.`, 'success');
       }
     }
 
@@ -5744,14 +6041,43 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
           <!-- Section 2: Tools -->
           <section class="space-y-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Tools</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <button type="button" id="mod-tool-qpaper" class="bg-white rounded-2xl border border-emerald-200 hover:border-emerald-500 p-5 text-left shadow-2xs flex items-center gap-4 transition-all group">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <button type="button" id="mod-tool-qpaper" class="bg-white rounded-2xl border border-emerald-200 hover:border-emerald-500 p-4 sm:p-5 text-left shadow-2xs flex flex-col items-start gap-3 transition-all group">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center shadow-xs shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 </div>
-                <span class="text-base font-bold text-slate-900 leading-tight group-hover:text-emerald-700 transition-colors">Create Question Paper</span>
+                <span class="text-sm sm:text-base font-bold text-slate-900 leading-tight group-hover:text-emerald-700 transition-colors">Create Question Paper</span>
+              </button>
+
+              <button type="button" id="mod-tool-reading" class="bg-white rounded-2xl border kv-tomato-border kv-tomato-border-hover p-4 sm:p-5 text-left shadow-2xs flex flex-col items-start gap-3 transition-all group">
+                <div class="w-12 h-12 rounded-2xl kv-tomato-icon text-white flex items-center justify-center shadow-xs shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <span class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Reading List</span>
+              </button>
+
+              <button type="button" id="mod-tool-watching" class="bg-white rounded-2xl border kv-tomato-border kv-tomato-border-hover p-4 sm:p-5 text-left shadow-2xs flex flex-col items-start gap-3 transition-all group">
+                <div class="w-12 h-12 rounded-2xl kv-tomato-icon text-white flex items-center justify-center shadow-xs shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <rect x="3" y="5" width="18" height="14" rx="3" stroke-width="2.1" />
+                  </svg>
+                </div>
+                <span class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Watching List</span>
+              </button>
+
+              <button type="button" id="mod-tool-listening" class="bg-white rounded-2xl border kv-tomato-border kv-tomato-border-hover p-4 sm:p-5 text-left shadow-2xs flex flex-col items-start gap-3 transition-all group">
+                <div class="w-12 h-12 rounded-2xl kv-tomato-icon text-white flex items-center justify-center shadow-xs shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13a9 9 0 0118 0" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2h-1a1 1 0 01-1-1v-4a1 1 0 011-1h3v4zM3 15a2 2 0 002 2h1a1 1 0 001-1v-4a1 1 0 00-1-1H3v4z" />
+                  </svg>
+                </div>
+                <span class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Listening List</span>
               </button>
             </div>
           </section>
@@ -5807,6 +6133,18 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
         state.qPaper.previewIds = null;
         navigateTo('question_paper');
       });
+      document.getElementById('mod-tool-reading')?.addEventListener('click', () => {
+        state.mediaUI = { search: '', status: 'ALL', subtype: 'ALL', sort: 'updated' };
+        navigateTo('reading_list');
+      });
+      document.getElementById('mod-tool-watching')?.addEventListener('click', () => {
+        state.mediaUI = { search: '', status: 'ALL', subtype: 'ALL', sort: 'updated' };
+        navigateTo('watching_list');
+      });
+      document.getElementById('mod-tool-listening')?.addEventListener('click', () => {
+        state.mediaUI = { search: '', status: 'ALL', subtype: 'ALL', sort: 'updated' };
+        navigateTo('listening_list');
+      });
       document.getElementById('mod-bulk-mcq')?.addEventListener('click', () => openBulkFullPage('mcq'));
       document.getElementById('mod-bulk-fc')?.addEventListener('click', () => openBulkFullPage('flashcards'));
       document.getElementById('mod-bulk-dict')?.addEventListener('click', () => openBulkFullPage('dictionary'));
@@ -5814,6 +6152,739 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
 
     }
 
+
+    // =========================================================================
+    // TOOLS: READING LIST, WATCHING LIST & LISTENING LIST (TOMATO RED THEME)
+    // =========================================================================
+    const KV_LIST_META = {
+      reading: {
+        route: 'reading_list',
+        title: 'Reading List',
+        shortTitle: 'Reading',
+        subtypes: ['Book', 'Magazine', 'Comic'],
+        creatorLabel: 'Author / Publisher',
+        collectionLabel: 'Series / Issue',
+        units: ['pages', 'chapters', 'issues'],
+        defaultUnit: 'pages',
+        statuses: [
+          { id: 'planned', label: 'Want to Read' },
+          { id: 'in_progress', label: 'Reading' },
+          { id: 'completed', label: 'Completed' },
+          { id: 'on_hold', label: 'On Hold' },
+          { id: 'dropped', label: 'Dropped' }
+        ],
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`
+      },
+      watching: {
+        route: 'watching_list',
+        title: 'Watching List',
+        shortTitle: 'Watching',
+        subtypes: ['Movie', 'Series', 'Video'],
+        creatorLabel: 'Director / Channel',
+        collectionLabel: 'Platform / Franchise',
+        units: ['episodes', 'mins', 'seasons'],
+        defaultUnit: 'episodes',
+        statuses: [
+          { id: 'planned', label: 'Plan to Watch' },
+          { id: 'in_progress', label: 'Watching' },
+          { id: 'completed', label: 'Completed' },
+          { id: 'on_hold', label: 'On Hold' },
+          { id: 'dropped', label: 'Dropped' }
+        ],
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><rect x="3" y="5" width="18" height="14" rx="3" stroke-width="2.1" /></svg>`
+      },
+      listening: {
+        route: 'listening_list',
+        title: 'Listening List',
+        shortTitle: 'Listening',
+        subtypes: ['Song', 'Music', 'Audiobook', 'Podcast'],
+        creatorLabel: 'Artist / Author / Host',
+        collectionLabel: 'Album / Show',
+        units: ['mins', 'episodes', 'tracks'],
+        defaultUnit: 'mins',
+        statuses: [
+          { id: 'planned', label: 'Up Next' },
+          { id: 'in_progress', label: 'Listening' },
+          { id: 'completed', label: 'Completed' },
+          { id: 'on_hold', label: 'On Hold' },
+          { id: 'dropped', label: 'Dropped' }
+        ],
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13a9 9 0 0118 0" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2h-1a1 1 0 01-1-1v-4a1 1 0 011-1h3v4zM3 15a2 2 0 002 2h1a1 1 0 001-1v-4a1 1 0 00-1-1H3v4z" /></svg>`
+      }
+    };
+
+    function kvMediaStatusLabel(listType, statusId) {
+      const m = KV_LIST_META[listType] || KV_LIST_META.reading;
+      return (m.statuses.find((s) => s.id === statusId) || m.statuses[0]).label;
+    }
+
+    function kvMediaStatusBadgeClass(statusId) {
+      if (statusId === 'completed') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (statusId === 'in_progress') return 'kv-tomato-soft';
+      if (statusId === 'on_hold') return 'bg-amber-50 text-amber-800 border-amber-200';
+      if (statusId === 'dropped') return 'bg-slate-100 text-slate-500 border-slate-200';
+      return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+    }
+
+    function kvRenderStarsInline(rating = 0, interactive = false) {
+      const r = Math.max(0, Math.min(5, Number(rating) || 0));
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        const filled = i <= r;
+        const svg = `<svg class="w-4 h-4 ${filled ? 'text-amber-500 fill-amber-400' : 'text-slate-300'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="${filled ? 'currentColor' : 'none'}"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`;
+        if (interactive) {
+          html += `<button type="button" data-ml-rate="${i}" class="ml-star-btn p-1 rounded-lg hover:bg-amber-50 transition-transform hover:scale-110" aria-label="Rate ${i} star">${svg}</button>`;
+        } else {
+          html += svg;
+        }
+      }
+      return html;
+    }
+
+    function openMediaItemEditorModal(itemId = null, defaultListType = null) {
+      const existing = itemId ? state.mediaLists.find((x) => x.id === itemId) : null;
+      let curType = existing ? existing.listType : (defaultListType || (
+        state.currentPage === 'watching_list' ? 'watching' :
+        state.currentPage === 'listening_list' ? 'listening' : 'reading'
+      ));
+
+      const renderForm = () => {
+        const meta = KV_LIST_META[curType] || KV_LIST_META.reading;
+        const subtypeVal = existing && existing.listType === curType ? existing.subtype : meta.subtypes[0];
+        const statusVal = existing && existing.listType === curType ? existing.status : 'planned';
+        const unitVal = existing && existing.listType === curType ? (existing.unit || meta.defaultUnit) : meta.defaultUnit;
+        const titleVal = existing ? existing.title : (document.getElementById('ml-ed-title')?.value || '');
+        const creatorVal = existing ? (existing.creator || '') : (document.getElementById('ml-ed-creator')?.value || '');
+        const collVal = existing ? (existing.collection || '') : (document.getElementById('ml-ed-coll')?.value || '');
+        const yearVal = existing ? (existing.year || '') : (document.getElementById('ml-ed-year')?.value || '');
+        const genreVal = existing ? (existing.genre || '') : (document.getElementById('ml-ed-genre')?.value || '');
+        const progVal = existing ? (existing.progress || 0) : (Number(document.getElementById('ml-ed-prog')?.value) || 0);
+        const totalVal = existing ? (existing.total || 0) : (Number(document.getElementById('ml-ed-total')?.value) || 0);
+        const ratingVal = existing ? (existing.rating || 0) : (Number(document.getElementById('ml-ed-rating')?.value) || 0);
+        const tagsVal = existing ? ((existing.tags || []).join(', ')) : (document.getElementById('ml-ed-tags')?.value || '');
+        const linkVal = existing ? (existing.link || '') : (document.getElementById('ml-ed-link')?.value || '');
+        const notesVal = existing ? (existing.notes || '') : (document.getElementById('ml-ed-notes')?.value || '');
+        const favVal = existing ? !!existing.favorite : !!document.getElementById('ml-ed-fav')?.checked;
+
+        openModal(`
+          <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg kv-tomato-icon text-white flex items-center justify-center shrink-0">${meta.icon}</div>
+              <h3 class="text-lg font-bold text-slate-900">${existing ? 'Edit List Item' : 'Add To List'}</h3>
+            </div>
+            <button id="ml-ed-close" type="button" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+          </div>
+          <div class="p-6 overflow-y-auto space-y-4 flex-1">
+            <!-- List Type Selector -->
+            <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200">
+              ${['reading', 'watching', 'listening'].map((lt) => {
+                const lm = KV_LIST_META[lt];
+                const active = lt === curType;
+                return `<button type="button" data-ml-switch="${lt}" class="ml-type-tab py-2 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all ${active ? 'kv-tomato-btn shadow-xs' : 'text-slate-600 hover:text-slate-900'}">${lm.shortTitle}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Title <span class="text-rose-500">*</span></label>
+                <input id="ml-ed-title" type="text" value="${escapeHtml(titleVal)}" placeholder="Enter title..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                <select id="ml-ed-subtype" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
+                  ${meta.subtypes.map((st) => `<option value="${escapeHtml(st)}" ${st === subtypeVal ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">${meta.creatorLabel}</label>
+                <input id="ml-ed-creator" type="text" value="${escapeHtml(creatorVal)}" placeholder="e.g., Author, Director, Artist..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">${meta.collectionLabel}</label>
+                <input id="ml-ed-coll" type="text" value="${escapeHtml(collVal)}" placeholder="Optional..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                <select id="ml-ed-status" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
+                  ${meta.statuses.map((s) => `<option value="${s.id}" ${s.id === statusVal ? 'selected' : ''}>${s.label}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Progress</label>
+                <input id="ml-ed-prog" type="number" min="0" value="${progVal}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Total</label>
+                <input id="ml-ed-total" type="number" min="0" value="${totalVal}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Unit</label>
+                <select id="ml-ed-unit" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
+                  ${meta.units.map((u) => `<option value="${u}" ${u === unitVal ? 'selected' : ''}>${u}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Genre</label>
+                <input id="ml-ed-genre" type="text" value="${escapeHtml(genreVal)}" placeholder="e.g., Sci-Fi, Biology..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Year</label>
+                <input id="ml-ed-year" type="text" value="${escapeHtml(yearVal)}" placeholder="e.g., 2025" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Rating (0–5)</label>
+                <select id="ml-ed-rating" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
+                  <option value="0" ${ratingVal === 0 ? 'selected' : ''}>Not Rated</option>
+                  <option value="1" ${ratingVal === 1 ? 'selected' : ''}>★ 1 / 5</option>
+                  <option value="2" ${ratingVal === 2 ? 'selected' : ''}>★★ 2 / 5</option>
+                  <option value="3" ${ratingVal === 3 ? 'selected' : ''}>★★★ 3 / 5</option>
+                  <option value="4" ${ratingVal === 4 ? 'selected' : ''}>★★★★ 4 / 5</option>
+                  <option value="5" ${ratingVal === 5 ? 'selected' : ''}>★★★★★ 5 / 5</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tags <span class="font-normal text-slate-400">(comma-separated)</span></label>
+                <input id="ml-ed-tags" type="text" value="${escapeHtml(tagsVal)}" placeholder="favorite, study, classic" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Link / URL <span class="font-normal text-slate-400">(optional)</span></label>
+                <input id="ml-ed-link" type="url" value="${escapeHtml(linkVal)}" placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Notes / Review / Quotes</label>
+              <textarea id="ml-ed-notes" rows="3" placeholder="Write thoughts, highlights, or timestamps..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring">${escapeHtml(notesVal)}</textarea>
+            </div>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-semibold text-slate-700">
+              <input id="ml-ed-fav" type="checkbox" ${favVal ? 'checked' : ''} class="rounded text-rose-600" />
+              <span>Mark as Favorite</span>
+            </label>
+            <p id="ml-ed-err" class="text-xs text-rose-600 hidden"></p>
+          </div>
+          <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2.5">
+            <button id="ml-ed-cancel" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100">Cancel</button>
+            <button id="ml-ed-save" type="button" class="px-5 py-2 rounded-xl text-sm font-bold kv-tomato-btn shadow-xs">${existing ? 'Save Changes' : 'Add Item'}</button>
+          </div>
+        `);
+
+        document.getElementById('ml-ed-close')?.addEventListener('click', closeModal);
+        document.getElementById('ml-ed-cancel')?.addEventListener('click', closeModal);
+        document.querySelectorAll('.ml-type-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            curType = btn.dataset.mlSwitch;
+            renderForm();
+          });
+        });
+
+        document.getElementById('ml-ed-save')?.addEventListener('click', () => {
+          const title = document.getElementById('ml-ed-title').value.trim();
+          const errEl = document.getElementById('ml-ed-err');
+          if (!title) {
+            errEl.textContent = 'Please enter a title.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const subtype = document.getElementById('ml-ed-subtype').value;
+          const creator = document.getElementById('ml-ed-creator').value.trim();
+          const collection = document.getElementById('ml-ed-coll').value.trim();
+          const status = document.getElementById('ml-ed-status').value;
+          let progress = Math.max(0, Number(document.getElementById('ml-ed-prog').value) || 0);
+          const total = Math.max(0, Number(document.getElementById('ml-ed-total').value) || 0);
+          const unit = document.getElementById('ml-ed-unit').value;
+          const genre = document.getElementById('ml-ed-genre').value.trim();
+          const year = document.getElementById('ml-ed-year').value.trim();
+          const rating = Number(document.getElementById('ml-ed-rating').value) || 0;
+          const tags = document.getElementById('ml-ed-tags').value.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean);
+          const link = document.getElementById('ml-ed-link').value.trim();
+          const notes = document.getElementById('ml-ed-notes').value.trim();
+          const favorite = document.getElementById('ml-ed-fav').checked;
+          if (status === 'completed' && total > 0 && progress < total) progress = total;
+          const todayIso = new Date().toISOString().slice(0, 10);
+
+          if (existing) {
+            const wasDone = existing.status === 'completed';
+            const changedProg = existing.progress !== progress || existing.total !== total || existing.unit !== unit || existing.status !== status;
+            Object.assign(existing, {
+              listType: curType, subtype, title, creator, collection, status,
+              progress, total, unit, genre, year, rating, tags, link, notes, favorite,
+              startedAt: existing.startedAt || (status === 'in_progress' ? todayIso : ''),
+              finishedAt: status === 'completed' ? (wasDone ? existing.finishedAt : todayIso) : '',
+              updatedAt: Date.now()
+            });
+            if (changedProg) {
+              kvRecordMediaHistory(existing, progress, status, 'Updated item');
+            }
+            showToast('List item updated!', 'success');
+          } else {
+            const newItem = {
+              id: 'ml_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              listType: curType, subtype, title, creator, collection, status,
+              progress, total, unit, genre, year, rating, tags, link, notes, favorite,
+              startedAt: status === 'in_progress' ? todayIso : '',
+              finishedAt: status === 'completed' ? todayIso : '',
+              history: [],
+              createdAt: Date.now(),
+              updatedAt: Date.now()
+            };
+            kvRecordMediaHistory(newItem, progress, status, 'Added to list');
+            state.mediaLists.unshift(newItem);
+            showToast(`Added to ${KV_LIST_META[curType].title}!`, 'success');
+          }
+          safeSave(STORAGE_KEYS.MEDIA_LISTS, state.mediaLists);
+          closeModal();
+          if (!existing && !['reading_list', 'watching_list', 'listening_list', 'media_detail'].includes(state.currentPage)) {
+            navigateTo(KV_LIST_META[curType].route);
+          } else {
+            renderApp();
+          }
+        });
+      };
+
+      renderForm();
+    }
+
+    function renderMediaListPage(main, listType) {
+      const meta = KV_LIST_META[listType] || KV_LIST_META.reading;
+      state.activeMediaListType = listType;
+      const allItems = (state.mediaLists || []).filter((x) => x.listType === listType);
+      const ui = state.mediaUI;
+
+      const counts = {
+        total: allItems.length,
+        in_progress: allItems.filter((x) => x.status === 'in_progress').length,
+        completed: allItems.filter((x) => x.status === 'completed').length,
+        fav: allItems.filter((x) => x.favorite).length
+      };
+
+      let filtered = allItems.filter((x) => {
+        if (ui.status === 'FAV' && !x.favorite) return false;
+        if (ui.status !== 'ALL' && ui.status !== 'FAV' && x.status !== ui.status) return false;
+        if (ui.subtype !== 'ALL' && x.subtype !== ui.subtype) return false;
+        if (ui.search.trim()) {
+          const hay = `${x.title} ${x.creator || ''} ${x.collection || ''} ${x.genre || ''} ${(x.tags || []).join(' ')} ${x.notes || ''}`.toLowerCase();
+          if (!hay.includes(ui.search.trim().toLowerCase())) return false;
+        }
+        return true;
+      });
+
+      if (ui.sort === 'title') filtered.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+      else if (ui.sort === 'rating') filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      else if (ui.sort === 'progress') {
+        const pct = (x) => (x.total > 0 ? x.progress / x.total : 0);
+        filtered.sort((a, b) => pct(b) - pct(a));
+      } else if (ui.sort === 'newest') filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      else filtered.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      main.innerHTML = `
+        <div class="max-w-5xl mx-auto space-y-5 fade-in">
+          <!-- Uniform Module Header (Tomato Red Theme) -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl kv-tomato-icon text-white flex items-center justify-center shadow-xs shrink-0">${meta.icon}</div>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900 leading-none">${meta.title}</h1>
+              </div>
+              <p class="text-sm text-slate-500">${counts.total} item(s) &bull; ${counts.in_progress} active &bull; ${counts.completed} completed</p>
+            </div>
+            <button type="button" id="ml-add-btn" class="self-start sm:self-auto px-4 py-2 rounded-xl text-sm font-bold kv-tomato-btn shadow-xs">+ Add Item</button>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="ml-search" type="search" value="${escapeHtml(ui.search)}" placeholder="Search title, creator, genre, tags..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm kv-tomato-ring" />
+              <select id="ml-filter-sub" class="px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
+                <option value="ALL" ${ui.subtype === 'ALL' ? 'selected' : ''}>All Categories</option>
+                ${meta.subtypes.map((st) => `<option value="${escapeHtml(st)}" ${ui.subtype === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+              </select>
+              <select id="ml-sort" class="px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
+                <option value="updated" ${ui.sort === 'updated' ? 'selected' : ''}>Sort: Recently Updated</option>
+                <option value="newest" ${ui.sort === 'newest' ? 'selected' : ''}>Sort: Newest Added</option>
+                <option value="title" ${ui.sort === 'title' ? 'selected' : ''}>Sort: Title A–Z</option>
+                <option value="rating" ${ui.sort === 'rating' ? 'selected' : ''}>Sort: Highest Rated</option>
+                <option value="progress" ${ui.sort === 'progress' ? 'selected' : ''}>Sort: Progress %</option>
+              </select>
+            </div>
+            <!-- Status Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto kv-hide-scrollbar pb-0.5">
+              <button type="button" data-ml-st="ALL" class="ml-st-pill px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 border ${ui.status === 'ALL' ? 'kv-tomato-btn border-transparent' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">All (${counts.total})</button>
+              ${meta.statuses.map((s) => {
+                const c = allItems.filter((x) => x.status === s.id).length;
+                return `<button type="button" data-ml-st="${s.id}" class="ml-st-pill px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 border ${ui.status === s.id ? 'kv-tomato-btn border-transparent' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">${s.label} (${c})</button>`;
+              }).join('')}
+              <button type="button" data-ml-st="FAV" class="ml-st-pill px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 border ${ui.status === 'FAV' ? 'kv-tomato-btn border-transparent' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">&#9829; Favorites (${counts.fav})</button>
+            </div>
+          </div>
+
+          <!-- Items Grid -->
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-3">
+              <p class="text-sm text-slate-500">No items match your current filter.</p>
+              <button type="button" id="ml-empty-add" class="px-4 py-2 rounded-xl text-sm font-semibold kv-tomato-btn">Add First Item</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filtered.map((item) => {
+                const hasTotal = item.total > 0;
+                const pct = hasTotal ? Math.min(100, Math.round((item.progress / item.total) * 100)) : 0;
+                return `
+                  <div data-ml-open="${escapeHtml(item.id)}" class="ml-item-card bg-white rounded-2xl border border-slate-200 kv-tomato-border-hover p-4 shadow-2xs flex flex-col gap-3 cursor-pointer transition-all">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0 space-y-1">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${kvMediaStatusBadgeClass(item.status)}">${kvMediaStatusLabel(item.listType, item.status)}</span>
+                          <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">${escapeHtml(item.subtype)}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2 indic-safe">${escapeHtml(item.title)}</h3>
+                        ${item.creator ? `<p class="text-xs font-medium text-slate-500 truncate">${escapeHtml(item.creator)}${item.year ? ` &bull; ${escapeHtml(item.year)}` : ''}</p>` : ''}
+                      </div>
+                      <button type="button" data-ml-fav="${escapeHtml(item.id)}" class="ml-fav-btn p-1.5 rounded-lg hover:bg-rose-50 shrink-0" aria-label="Toggle favorite">
+                        <svg class="w-4 h-4 ${item.favorite ? 'text-rose-500 fill-rose-500' : 'text-slate-300'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="${item.favorite ? 'currentColor' : 'none'}"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                      </button>
+                    </div>
+
+                    ${hasTotal || item.progress > 0 ? `
+                      <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+                          <span class="tabular-nums">${item.progress}${hasTotal ? ` / ${item.total}` : ''} ${escapeHtml(item.unit || meta.defaultUnit)}</span>
+                          ${hasTotal ? `<span class="kv-tomato-text tabular-nums">${pct}%</span>` : ''}
+                        </div>
+                        ${hasTotal ? `<div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full kv-tomato-bar transition-all" style="width:${pct}%"></div></div>` : ''}
+                      </div>
+                    ` : ''}
+
+                    <div class="mt-auto pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-0.5">${kvRenderStarsInline(item.rating)}</div>
+                      <button type="button" data-ml-inc="${escapeHtml(item.id)}" class="ml-inc-btn px-2.5 py-1 rounded-lg text-xs font-bold kv-tomato-soft border hover:opacity-90">+1</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('ml-add-btn')?.addEventListener('click', () => openMediaItemEditorModal(null, listType));
+      document.getElementById('ml-empty-add')?.addEventListener('click', () => openMediaItemEditorModal(null, listType));
+      document.getElementById('ml-search')?.addEventListener('input', (e) => { ui.search = e.target.value; renderApp(); });
+      document.getElementById('ml-filter-sub')?.addEventListener('change', (e) => { ui.subtype = e.target.value; renderApp(); });
+      document.getElementById('ml-sort')?.addEventListener('change', (e) => { ui.sort = e.target.value; renderApp(); });
+      main.querySelectorAll('.ml-st-pill').forEach((btn) => {
+        btn.addEventListener('click', () => { ui.status = btn.dataset.mlSt; renderApp(); });
+      });
+      main.querySelectorAll('.ml-fav-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const it = state.mediaLists.find((x) => x.id === btn.dataset.mlFav);
+          if (it) { it.favorite = !it.favorite; it.updatedAt = Date.now(); safeSave(STORAGE_KEYS.MEDIA_LISTS, state.mediaLists); renderApp(); }
+        });
+      });
+      main.querySelectorAll('.ml-inc-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const it = state.mediaLists.find((x) => x.id === btn.dataset.mlInc);
+          if (it) {
+            it.progress = (it.progress || 0) + 1;
+            if (it.total > 0 && it.progress >= it.total) {
+              it.progress = it.total;
+              it.status = 'completed';
+              it.finishedAt = it.finishedAt || new Date().toISOString().slice(0, 10);
+              showToast(`Completed "${it.title}"!`, 'success');
+            } else if (it.status === 'planned') {
+              it.status = 'in_progress';
+              it.startedAt = it.startedAt || new Date().toISOString().slice(0, 10);
+            }
+            kvRecordMediaHistory(it, it.progress, it.status, `+1 ${it.unit || KV_LIST_META[it.listType]?.defaultUnit || ''}`.trim());
+            it.updatedAt = Date.now();
+            safeSave(STORAGE_KEYS.MEDIA_LISTS, state.mediaLists);
+            renderApp();
+          }
+        });
+      });
+      main.querySelectorAll('.ml-item-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.activeMediaItemId = card.dataset.mlOpen;
+          state.activeMediaListType = listType;
+          navigateTo('media_detail');
+        });
+      });
+    }
+
+    function kvRecordMediaHistory(item, progressVal, statusVal, noteLabel = '') {
+      if (!item) return;
+      if (!Array.isArray(item.history)) item.history = [];
+      const p = Number(progressVal ?? item.progress) || 0;
+      const t = Number(item.total) || 0;
+      const u = item.unit || (KV_LIST_META[item.listType]?.defaultUnit || 'units');
+      const st = statusVal || item.status || 'planned';
+      const now = Date.now();
+      item.history.unshift({
+        id: 'mlh_' + now + '_' + Math.random().toString(36).slice(2, 6),
+        ts: now,
+        progress: p,
+        total: t,
+        unit: u,
+        status: st,
+        note: noteLabel
+      });
+      if (item.history.length > 100) item.history = item.history.slice(0, 100);
+    }
+
+    function kvFormatHistoryDateTime(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return String(ts);
+      return d.toLocaleString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function renderMediaDetailPage(main) {
+      const item = (state.mediaLists || []).find((x) => x.id === state.activeMediaItemId);
+      if (!item) {
+        navigateTo(KV_LIST_META[state.activeMediaListType]?.route || 'modules');
+        return;
+      }
+      const meta = KV_LIST_META[item.listType] || KV_LIST_META.reading;
+      const hasTotal = item.total > 0;
+      const pct = hasTotal ? Math.min(100, Math.round((item.progress / item.total) * 100)) : 0;
+      const historyEntries = (Array.isArray(item.history) && item.history.length > 0)
+        ? [...item.history].sort((a, b) => (b.ts || 0) - (a.ts || 0))
+        : [{
+            id: 'init',
+            ts: item.updatedAt || item.createdAt || Date.now(),
+            progress: item.progress || 0,
+            total: item.total || 0,
+            unit: item.unit || meta.defaultUnit,
+            status: item.status || 'planned',
+            note: 'Added to list'
+          }];
+
+      main.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-4 fade-in pb-24">
+          <!-- Clean Editorial Header Card (No Tool Icon, Edit/Delete Easily Accessible) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="h-1.5 w-full kv-tomato-bar"></div>
+            <div class="p-5 sm:p-7 space-y-5">
+              <!-- Top Row: Status (Left) & Uniform Favorite, Edit, Delete Icons (Right) -->
+              <div class="flex items-center justify-between gap-3">
+                <span class="px-3 py-1 rounded-full border text-xs font-semibold ${kvMediaStatusBadgeClass(item.status)}">${kvMediaStatusLabel(item.listType, item.status)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="mld-fav-btn" class="w-9 h-9 inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-rose-50 transition-colors" aria-label="Favorite" title="Toggle Favorite">
+                    <svg class="w-4 h-4 ${item.favorite ? 'text-rose-500 fill-rose-500' : 'text-slate-400'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="${item.favorite ? 'currentColor' : 'none'}"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  </button>
+                  <button type="button" id="mld-edit-btn" class="w-9 h-9 inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition-colors" aria-label="Edit item" title="Edit item">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                  </button>
+                  <button type="button" id="mld-del-btn" class="w-9 h-9 inline-flex items-center justify-center rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors" aria-label="Delete item" title="Delete item">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Title + Author/Artist/Director & Year -->
+              <div class="space-y-1.5">
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight break-words indic-safe">${escapeHtml(item.title)}</h1>
+                ${(item.creator || item.year) ? `
+                  <p class="text-sm text-slate-500 leading-snug">
+                    ${item.creator ? `<span class="font-semibold text-slate-700">${escapeHtml(item.creator)}</span>` : ''}
+                    ${item.year ? `${item.creator ? ' &middot; ' : ''}${escapeHtml(item.year)}` : ''}
+                  </p>
+                ` : ''}
+              </div>
+
+              <!-- Status Selector & Rating Row -->
+              <div class="pt-4 border-t border-slate-100 space-y-4">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${meta.statuses.map((s) => `
+                    <button type="button" data-mld-st="${s.id}" class="mld-status-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${item.status === s.id ? 'kv-tomato-btn border-transparent shadow-2xs' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">${s.label}</button>
+                  `).join('')}
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rating</span>
+                  <div class="flex items-center gap-0.5">${kvRenderStarsInline(item.rating, true)}</div>
+                </div>
+              </div>
+
+              <!-- Details Below Rating: All Metadata as Capsules -->
+              ${(item.subtype || item.genre || item.collection || (item.tags && item.tags.length > 0)) ? `
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                  ${item.subtype ? `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(item.subtype)}</span>` : ''}
+                  ${item.genre ? `<span class="px-3 py-1 rounded-full kv-tomato-soft border text-xs font-semibold">${escapeHtml(item.genre)}</span>` : ''}
+                  ${item.collection ? `<span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">${escapeHtml(item.collection)}</span>` : ''}
+                  ${(item.tags && item.tags.length > 0) ? item.tags.map((tg) => `<span class="px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-slate-600 text-xs font-medium">#${escapeHtml(tg)}</span>`).join('') : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Progress Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Progress</span>
+              <span class="text-sm font-bold text-slate-900 tabular-nums">
+                ${item.progress}${hasTotal ? ` <span class="text-slate-400 font-medium">/ ${item.total}</span>` : ''} ${escapeHtml(item.unit || meta.defaultUnit)}
+                ${hasTotal ? `<span class="ml-1.5 kv-tomato-text">${pct}%</span>` : ''}
+              </span>
+            </div>
+            ${hasTotal ? `<div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full kv-tomato-bar transition-all rounded-full" style="width:${pct}%"></div></div>` : ''}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-mld-delta="-1" class="mld-delta-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700">-1</button>
+                <button type="button" data-mld-delta="1" class="mld-delta-btn px-3 py-1.5 rounded-lg text-xs font-bold kv-tomato-soft border">+1</button>
+                <button type="button" data-mld-delta="5" class="mld-delta-btn px-3 py-1.5 rounded-lg text-xs font-bold kv-tomato-soft border">+5</button>
+                <button type="button" data-mld-delta="10" class="mld-delta-btn px-3 py-1.5 rounded-lg text-xs font-bold kv-tomato-soft border">+10</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="mld-prog-inp" type="number" min="0" value="${item.progress}" class="w-20 px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs font-bold text-center bg-slate-50 kv-tomato-ring" />
+                <button type="button" id="mld-prog-save" class="px-3.5 py-1.5 rounded-lg text-xs font-bold kv-tomato-btn">Set</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes & Details Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3.5">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Notes &amp; Review</h2>
+            <p class="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed indic-safe">${item.notes ? escapeHtml(item.notes) : '<span class="text-slate-400">No notes yet. Tap Edit to add thoughts, quotes, or review.</span>'}</p>
+            ${item.link ? `
+              <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold kv-tomato-text hover:underline pt-1">
+                <span>Open Reference Link &rarr;</span>
+              </a>
+            ` : ''}
+
+          </div>
+
+          <!-- Progress History Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">History</h2>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold tabular-nums">${historyEntries.length} ${historyEntries.length === 1 ? 'entry' : 'entries'}</span>
+            </div>
+            <div class="space-y-2 max-h-64 overflow-y-auto kv-scroll-card pr-0.5">
+              ${historyEntries.map((h) => {
+                const hTotal = Number(h.total) || 0;
+                const hProg = Number(h.progress) || 0;
+                const hPct = hTotal > 0 ? Math.min(100, Math.round((hProg / hTotal) * 100)) : null;
+                const hUnit = h.unit || item.unit || meta.defaultUnit;
+                return `
+                  <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="text-xs font-semibold text-slate-700 tabular-nums">${escapeHtml(kvFormatHistoryDateTime(h.ts))}</div>
+                      ${h.note ? `<div class="text-[11px] text-slate-400">${escapeHtml(h.note)}</div>` : ''}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-xs font-bold text-slate-800 tabular-nums">${hProg}${hTotal > 0 ? `/${hTotal}` : ''} ${escapeHtml(hUnit)}${hPct !== null ? ` <span class="kv-tomato-text font-semibold">(${hPct}%)</span>` : ''}</span>
+                      <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${kvMediaStatusBadgeClass(h.status || item.status)}">${kvMediaStatusLabel(item.listType, h.status || item.status)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${(item.startedAt || item.finishedAt) ? `
+              <div class="pt-3 border-t border-slate-100 text-xs text-slate-400 flex flex-wrap gap-x-4 gap-y-1">
+                ${item.startedAt ? `<span>Started ${escapeHtml(item.startedAt)}</span>` : ''}
+                ${item.finishedAt ? `<span>Finished ${escapeHtml(item.finishedAt)}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      const saveAndRerender = () => {
+        item.updatedAt = Date.now();
+        safeSave(STORAGE_KEYS.MEDIA_LISTS, state.mediaLists);
+        renderApp();
+      };
+
+      document.getElementById('mld-fav-btn')?.addEventListener('click', () => {
+        item.favorite = !item.favorite;
+        saveAndRerender();
+      });
+      main.querySelectorAll('.mld-status-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prevStatus = item.status;
+          item.status = btn.dataset.mldSt;
+          const today = new Date().toISOString().slice(0, 10);
+          if (item.status === 'in_progress' && !item.startedAt) item.startedAt = today;
+          if (item.status === 'completed') {
+            if (item.total > 0) item.progress = item.total;
+            item.finishedAt = item.finishedAt || today;
+          }
+          if (prevStatus !== item.status) {
+            kvRecordMediaHistory(item, item.progress, item.status, 'Status changed');
+          }
+          saveAndRerender();
+        });
+      });
+      main.querySelectorAll('.ml-star-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = Number(btn.dataset.mlRate);
+          item.rating = item.rating === r ? 0 : r;
+          saveAndRerender();
+        });
+      });
+      main.querySelectorAll('.mld-delta-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = Number(btn.dataset.mldDelta);
+          item.progress = Math.max(0, (item.progress || 0) + d);
+          if (item.total > 0 && item.progress >= item.total) {
+            item.progress = item.total;
+            item.status = 'completed';
+            item.finishedAt = item.finishedAt || new Date().toISOString().slice(0, 10);
+          } else if (d > 0 && item.status === 'planned') {
+            item.status = 'in_progress';
+            item.startedAt = item.startedAt || new Date().toISOString().slice(0, 10);
+          }
+          kvRecordMediaHistory(item, item.progress, item.status, `${d > 0 ? '+' : ''}${d} ${item.unit || meta.defaultUnit}`);
+          saveAndRerender();
+        });
+      });
+      document.getElementById('mld-prog-save')?.addEventListener('click', () => {
+        const val = Math.max(0, Number(document.getElementById('mld-prog-inp').value) || 0);
+        item.progress = item.total > 0 ? Math.min(item.total, val) : val;
+        if (item.total > 0 && item.progress >= item.total) {
+          item.status = 'completed';
+          item.finishedAt = item.finishedAt || new Date().toISOString().slice(0, 10);
+        }
+        kvRecordMediaHistory(item, item.progress, item.status, 'Progress set');
+        saveAndRerender();
+      });
+      document.getElementById('mld-edit-btn')?.addEventListener('click', () => openMediaItemEditorModal(item.id));
+      document.getElementById('mld-del-btn')?.addEventListener('click', () => {
+        openConfirmModal({
+          title: 'Delete List Item',
+          message: `Permanently delete "${item.title}" from ${meta.title}?`,
+          confirmLabel: 'Delete',
+          danger: true,
+          onConfirm: () => {
+            state.mediaLists = state.mediaLists.filter((x) => x.id !== item.id);
+            safeSave(STORAGE_KEYS.MEDIA_LISTS, state.mediaLists);
+            state.activeMediaItemId = null;
+            showToast('Item deleted.', 'info');
+            navigateTo(meta.route);
+          }
+        });
+      });
+    }
 
     // =========================================================================
     // TOOL: CREATE QUESTION PAPER (PDF GENERATOR — MCQ AURORA GREEN THEME)
@@ -6138,74 +7209,6 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
         colY += 20;
       });
 
-      // --- OPTIONAL ANSWER KEY PAGE ---
-      if (qp.answerKeyMode === 'key' || qp.answerKeyMode === 'solutions') {
-        let ay = startNewPage();
-        ctx.fillStyle = '#059669';
-        ctx.fillRect(PAD_X, ay - 16, CONTENT_W, 7);
-        ay += 18;
-        ctx.font = '800 30px Inter, system-ui, sans-serif';
-        ctx.fillStyle = '#065f46';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${(qp.title || 'Question Paper').trim()} — Answer Key`, PAGE_W / 2, ay + 12);
-        ctx.textAlign = 'left';
-        ay += 50;
-
-        // Compact 5-column Answer Key Grid
-        const cols = 5;
-        const cellW = Math.floor(CONTENT_W / cols);
-        const cellH = 42;
-        questions.forEach((q, idx) => {
-          const r = Math.floor(idx / cols);
-          const cIdx = idx % cols;
-          const drawY = ay + r * cellH;
-          if (drawY + cellH > maxY) {
-            ay = startNewPage() - r * cellH;
-          }
-          const cy = ay + r * cellH;
-          const cx = PAD_X + cIdx * cellW;
-          ctx.fillStyle = r % 2 === 0 ? '#f8fafc' : '#ffffff';
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.lineWidth = 1.2;
-          ctx.fillRect(cx, cy, cellW, cellH);
-          ctx.strokeRect(cx, cy, cellW, cellH);
-          ctx.font = '700 20px Inter, system-ui, sans-serif';
-          ctx.fillStyle = '#0f172a';
-          ctx.fillText(`Q${idx + 1}.`, cx + 16, cy + 28);
-          ctx.fillStyle = '#059669';
-          ctx.fillText(`(${optionLetter(q.correctIndex)})`, cx + 92, cy + 28);
-        });
-
-        const totalRows = Math.ceil(questions.length / cols);
-        ay += totalRows * cellH + 36;
-
-        // Optional Detailed Solutions
-        if (qp.answerKeyMode === 'solutions') {
-          if (ay + 80 > maxY) ay = startNewPage();
-          ctx.font = '800 26px Inter, system-ui, sans-serif';
-          ctx.fillStyle = '#065f46';
-          ctx.fillText('Detailed Solutions', PAD_X, ay + 10);
-          ay += 36;
-
-          const sFont = `400 ${fOpt}px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif`;
-          questions.forEach((q, idx) => {
-            const ansOpt = qpCleanMathText((q.options || [])[q.correctIndex] || '');
-            const expTxt = q.explanation ? ` — ${qpCleanMathText(q.explanation)}` : '';
-            const fullLine = `Q${idx + 1}. Right Answer: (${optionLetter(q.correctIndex)}) ${ansOpt}${expTxt}`;
-            const sLines = wrapText(fullLine, CONTENT_W, sFont);
-            const needH = sLines.length * lhOpt + 14;
-            if (ay + needH > maxY) ay = startNewPage();
-            ctx.font = sFont;
-            ctx.fillStyle = '#1e293b';
-            sLines.forEach((ln) => {
-              ctx.fillText(ln, PAD_X, ay + fOpt);
-              ay += lhOpt;
-            });
-            ay += 12;
-          });
-        }
-      }
-
       // Draw crisp Page Footers ("Page X of N") on every page
       const totalP = pages.length;
       pages.forEach((pg, pi) => {
@@ -6228,12 +7231,127 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
       return pages;
     }
 
-    function renderOmrSheetToCanvasPage(questions, qp) {
+    function renderAnswerKeyToCanvasPages(questions, qp) {
       const PAGE_W = qp.pageSize === 'letter' ? 1275 : 1240;
       const PAGE_H = qp.pageSize === 'letter' ? 1650 : 1754;
-      const PAD_X = 64;
-      const PAD_TOP = 54;
-      const PAD_BOT = 58;
+      const PAD_X = 72;
+      const PAD_TOP = 64;
+      const PAD_BOT = 76;
+      const CONTENT_W = PAGE_W - PAD_X * 2;
+      const maxY = PAGE_H - PAD_BOT;
+      const pages = [];
+      let ctx = null;
+
+      const startNewPage = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = PAGE_W;
+        canvas.height = PAGE_H;
+        ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+        if (qp.watermark && qp.watermark.trim()) {
+          ctx.save();
+          ctx.translate(PAGE_W / 2, PAGE_H / 2);
+          ctx.rotate(-Math.PI / 5);
+          ctx.font = '700 84px Inter, system-ui, sans-serif';
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.06)';
+          ctx.textAlign = 'center';
+          ctx.fillText(qp.watermark.trim(), 0, 0);
+          ctx.restore();
+          ctx.textAlign = 'left';
+        }
+        pages.push(canvas);
+        return PAD_TOP;
+      };
+
+      const totalMarks = +(questions.length * (Number(qp.marksPerQuestion) || 1)).toFixed(2);
+      let ay = startNewPage();
+      ctx.fillStyle = '#059669';
+      ctx.fillRect(PAD_X, ay - 12, CONTENT_W, 7);
+      ay += 24;
+
+      if (qp.institution && qp.institution.trim()) {
+        ctx.font = '700 24px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif';
+        ctx.fillStyle = '#065f46';
+        ctx.textAlign = 'center';
+        ctx.fillText(qp.institution.trim(), PAGE_W / 2, ay);
+        ay += 32;
+      }
+
+      ctx.font = '800 32px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${(qp.title || 'Question Paper').trim()} — Answer Key`, PAGE_W / 2, ay + 6);
+      ay += 36;
+
+      ctx.font = '600 18px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#475569';
+      ctx.fillText(`Date: ${qp.examDate || '____________'}   |   Questions: ${questions.length}   |   Max Marks: ${totalMarks}`, PAGE_W / 2, ay + 4);
+      ctx.textAlign = 'left';
+      ay += 34;
+
+      // Compact 5-column Answer Key Grid
+      const cols = 5;
+      const cellW = Math.floor(CONTENT_W / cols);
+      const cellH = 44;
+      let startGridY = ay;
+      let rowOffset = 0;
+
+      questions.forEach((q, idx) => {
+        const r = Math.floor(idx / cols) - rowOffset;
+        const cIdx = idx % cols;
+        if (startGridY + (r + 1) * cellH > maxY) {
+          startGridY = startNewPage();
+          rowOffset = Math.floor(idx / cols);
+        }
+        const curR = Math.floor(idx / cols) - rowOffset;
+        const cy = startGridY + curR * cellH;
+        const cx = PAD_X + cIdx * cellW;
+        ctx.fillStyle = curR % 2 === 0 ? '#f8fafc' : '#ffffff';
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(cx, cy, cellW, cellH);
+        ctx.strokeRect(cx, cy, cellW, cellH);
+        ctx.font = '700 20px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(`Q${idx + 1}.`, cx + 16, cy + 29);
+        ctx.fillStyle = '#059669';
+        ctx.fillText(`(${optionLetter(q.correctIndex)})`, cx + 92, cy + 29);
+      });
+
+      const totalP = pages.length;
+      pages.forEach((pg, pi) => {
+        const g = pg.getContext('2d');
+        g.strokeStyle = '#e2e8f0';
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(PAD_X, PAGE_H - 54);
+        g.lineTo(PAGE_W - PAD_X, PAGE_H - 54);
+        g.stroke();
+        g.font = '500 18px Inter, system-ui, sans-serif';
+        g.fillStyle = '#64748b';
+        g.textAlign = 'left';
+        g.fillText(`${(qp.title || 'KnowledgeVault Question Paper').trim()} — Answer Key`, PAD_X, PAGE_H - 28);
+        g.textAlign = 'right';
+        g.fillText(`Page ${pi + 1} of ${totalP}`, PAGE_W - PAD_X, PAGE_H - 28);
+        g.textAlign = 'left';
+      });
+      return pages;
+    }
+
+    function renderOmrSheetToCanvasPage(questions, qp) {
+      // Pure pink-ink OMR sheet — no other ink colors used anywhere on the page
+      const PINK = '#db2777';
+      const PINK_SOFT = 'rgba(219, 39, 119, 0.05)';
+      const PINK_TINT = 'rgba(219, 39, 119, 0.09)';
+      const PINK_BORDER = 'rgba(219, 39, 119, 0.45)';
+      const PINK_WM = 'rgba(219, 39, 119, 0.07)';
+
+      const PAGE_W = qp.pageSize === 'letter' ? 1275 : 1240;
+      const PAGE_H = qp.pageSize === 'letter' ? 1650 : 1754;
+      const PAD_X = 68;
+      const PAD_TOP = 60;
+      const PAD_BOT = 64;
       const CONTENT_W = PAGE_W - PAD_X * 2;
 
       const canvas = document.createElement('canvas');
@@ -6241,7 +7359,7 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
       canvas.height = PAGE_H;
       const ctx = canvas.getContext('2d');
 
-      // White page background + optional watermark
+      // White paper background + optional pink watermark
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, PAGE_W, PAGE_H);
       if (qp.watermark && qp.watermark.trim()) {
@@ -6249,19 +7367,19 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
         ctx.translate(PAGE_W / 2, PAGE_H / 2);
         ctx.rotate(-Math.PI / 5);
         ctx.font = '700 84px Inter, system-ui, sans-serif';
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.06)';
+        ctx.fillStyle = PINK_WM;
         ctx.textAlign = 'center';
         ctx.fillText(qp.watermark.trim(), 0, 0);
         ctx.restore();
         ctx.textAlign = 'left';
       }
 
-      // Outer border + Corner OMR alignment marks
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2;
+      // Clean outer pink border + 4 pink alignment squares
+      ctx.strokeStyle = PINK;
+      ctx.lineWidth = 1.8;
       ctx.strokeRect(36, 32, PAGE_W - 72, PAGE_H - 64);
-      const sq = 16;
-      ctx.fillStyle = '#0f172a';
+      const sq = 14;
+      ctx.fillStyle = PINK;
       ctx.fillRect(42, 38, sq, sq);
       ctx.fillRect(PAGE_W - 42 - sq, 38, sq, sq);
       ctx.fillRect(42, PAGE_H - 38 - sq, sq, sq);
@@ -6270,75 +7388,69 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
       let y = PAD_TOP;
       const totalMarks = +(questions.length * (Number(qp.marksPerQuestion) || 1)).toFixed(2);
 
-      // Aurora Green top bar
-      ctx.fillStyle = '#059669';
-      ctx.fillRect(PAD_X, y, CONTENT_W, 6);
-      y += 22;
-
+      // Clean header
+      ctx.textAlign = 'center';
+      ctx.fillStyle = PINK;
       if (qp.institution && qp.institution.trim()) {
-        ctx.font = '700 24px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif';
-        ctx.fillStyle = '#065f46';
-        ctx.textAlign = 'center';
+        ctx.font = '700 22px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif';
         ctx.fillText(qp.institution.trim(), PAGE_W / 2, y);
-        y += 32;
+        y += 30;
       }
 
       ctx.font = '800 30px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif';
-      ctx.fillStyle = '#0f172a';
-      ctx.textAlign = 'center';
       ctx.fillText(`${(qp.title || 'Question Paper').trim()} — OMR Answer Sheet`, PAGE_W / 2, y);
       y += 28;
 
       if (qp.subtitle && qp.subtitle.trim()) {
-        ctx.font = '600 19px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif';
-        ctx.fillStyle = '#475569';
-        ctx.fillText(qp.subtitle.trim(), PAGE_W / 2, y + 2);
-        y += 26;
+        ctx.font = '500 18px Inter, "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, sans-serif';
+        ctx.fillText(qp.subtitle.trim(), PAGE_W / 2, y);
+        y += 24;
       }
-      ctx.textAlign = 'left';
 
-      // Meta Bar
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 1.5;
+      // Single clean metadata line
+      ctx.strokeStyle = PINK_BORDER;
+      ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(PAD_X, y); ctx.lineTo(PAD_X + CONTENT_W, y); ctx.stroke();
       y += 24;
-      ctx.font = '600 18px Inter, system-ui, sans-serif';
-      ctx.fillStyle = '#1e293b';
+      ctx.font = '600 17px Inter, system-ui, sans-serif';
+      ctx.fillStyle = PINK;
+      ctx.textAlign = 'left';
       ctx.fillText(`Date: ${qp.examDate || '____________'}   |   Time: ${qp.duration || '60 Minutes'}`, PAD_X, y);
       ctx.textAlign = 'right';
       ctx.fillText(`Questions: ${questions.length}   |   Max Marks: ${totalMarks}`, PAD_X + CONTENT_W, y);
       ctx.textAlign = 'left';
       y += 14;
       ctx.beginPath(); ctx.moveTo(PAD_X, y); ctx.lineTo(PAD_X + CONTENT_W, y); ctx.stroke();
-      y += 16;
+      y += 18;
 
-      // Student Details Box
-      ctx.fillStyle = '#f8fafc';
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 1.5;
+      // Clean Candidate Details Box
+      ctx.fillStyle = PINK_SOFT;
+      ctx.strokeStyle = PINK;
+      ctx.lineWidth = 1.4;
       ctx.fillRect(PAD_X, y, CONTENT_W, 82);
       ctx.strokeRect(PAD_X, y, CONTENT_W, 82);
-      ctx.font = '600 18px Inter, system-ui, sans-serif';
-      ctx.fillStyle = '#1e293b';
-      ctx.fillText('Candidate Name: ____________________________________________', PAD_X + 16, y + 30);
-      ctx.fillText('Roll No.: ____________________', PAD_X + CONTENT_W * 0.65, y + 30);
-      ctx.fillText('Set / Code: __________        Date: _______________', PAD_X + 16, y + 64);
-      ctx.fillText('Signature: ___________________', PAD_X + CONTENT_W * 0.65, y + 64);
-      y += 96;
+      ctx.font = '600 17px Inter, system-ui, sans-serif';
+      ctx.fillStyle = PINK;
+      ctx.fillText('Candidate Name: _________________________________________', PAD_X + 18, y + 31);
+      ctx.fillText('Roll No.: ___________________', PAD_X + CONTENT_W * 0.65, y + 31);
+      ctx.fillText('Set / Code: __________      Date: ______________', PAD_X + 18, y + 64);
+      ctx.fillText('Signature: __________________', PAD_X + CONTENT_W * 0.65, y + 64);
+      y += 98;
 
-      // OMR Instructions Strip
-      ctx.fillStyle = '#ecfdf5';
-      ctx.strokeStyle = '#a7f3d0';
+      // Clean single-line Instructions strip
+      ctx.fillStyle = PINK_TINT;
+      ctx.strokeStyle = PINK_BORDER;
+      ctx.lineWidth = 1;
       ctx.fillRect(PAD_X, y, CONTENT_W, 34);
       ctx.strokeRect(PAD_X, y, CONTENT_W, 34);
-      ctx.font = '600 15px Inter, system-ui, sans-serif';
-      ctx.fillStyle = '#065f46';
+      ctx.font = '600 14.5px Inter, system-ui, sans-serif';
+      ctx.fillStyle = PINK;
       ctx.textAlign = 'center';
-      ctx.fillText('INSTRUCTIONS: Use Black/Blue ballpoint pen only  •  Darken the circle completely (●)  •  Do not fold or make stray marks', PAGE_W / 2, y + 22);
+      ctx.fillText('INSTRUCTIONS: Use Black or Blue ballpoint pen  •  Darken the bubble completely  •  Avoid stray marks or folding', PAGE_W / 2, y + 22);
       ctx.textAlign = 'left';
-      y += 48;
+      y += 50;
 
-      // Dynamic Single-Page Bubble Grid
+      // Clean Dynamic Single-Page Bubble Grid (Pure Pink Ink)
       const totalQ = questions.length;
       const maxOpts = Math.min(5, Math.max(4, ...questions.map((q) => (q.options || []).length)));
       const gridTopY = y;
@@ -6352,18 +7464,18 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
 
       let rowsPerCol = Math.ceil(totalQ / cols);
       let rowH = Math.floor(availH / Math.max(1, rowsPerCol));
-      while (rowH < 20 && cols < 6) {
+      while (rowH < 22 && cols < 6) {
         cols++;
         rowsPerCol = Math.ceil(totalQ / cols);
         rowH = Math.floor(availH / Math.max(1, rowsPerCol));
       }
-      rowH = Math.min(38, Math.max(17, rowH));
+      rowH = Math.min(40, Math.max(18, rowH));
 
-      const colGap = 14;
+      const colGap = 18;
       const colW = Math.floor((CONTENT_W - colGap * (cols - 1)) / cols);
-      const bubbleR = Math.min(11, Math.max(6.5, Math.floor((rowH - 6) / 2)));
-      const numFontSz = Math.min(17, Math.max(11, Math.round(rowH * 0.46)));
-      const optFontSz = Math.min(13, Math.max(9, Math.round(bubbleR * 1.1)));
+      const bubbleR = Math.min(11.5, Math.max(6.5, Math.floor((rowH - 7) / 2)));
+      const numFontSz = Math.min(16, Math.max(11, Math.round(rowH * 0.44)));
+      const optFontSz = Math.min(12, Math.max(8.5, Math.round(bubbleR * 1.05)));
 
       for (let c = 0; c < cols; c++) {
         const cx = PAD_X + c * (colW + colGap);
@@ -6371,45 +7483,45 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
         const endIdx = Math.min(totalQ, startIdx + rowsPerCol);
         if (startIdx >= totalQ) break;
 
-        const boxH = (endIdx - startIdx) * rowH + 10;
-        ctx.strokeStyle = '#cbd5e1';
+        const boxH = (endIdx - startIdx) * rowH + 12;
+        ctx.strokeStyle = PINK_BORDER;
         ctx.lineWidth = 1.2;
-        ctx.strokeRect(cx, gridTopY - 4, colW, boxH);
+        ctx.strokeRect(cx, gridTopY - 6, colW, boxH);
 
         const numAreaW = Math.min(50, Math.max(32, Math.round(colW * 0.22)));
-        const optAreaW = colW - numAreaW - 8;
+        const optAreaW = colW - numAreaW - 10;
         const stepX = optAreaW / maxOpts;
 
         for (let idx = startIdx; idx < endIdx; idx++) {
           const r = idx - startIdx;
           const ry = gridTopY + r * rowH;
           if (r % 2 === 1) {
-            ctx.fillStyle = '#f8fafc';
+            ctx.fillStyle = PINK_SOFT;
             ctx.fillRect(cx + 1, ry, colW - 2, rowH);
           }
           const midY = ry + rowH / 2;
 
-          // Question number
+          // Question number (pink ink)
           ctx.font = `700 ${numFontSz}px Inter, system-ui, sans-serif`;
-          ctx.fillStyle = '#0f172a';
+          ctx.fillStyle = PINK;
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
           ctx.fillText(`${idx + 1}.`, cx + numAreaW - 4, midY);
 
-          // Option bubbles (A, B, C, D [, E])
+          // Option bubbles (A, B, C, D [, E] — pure pink outline + pink letter)
           const qOpts = Math.max(4, Math.min(5, ((questions[idx] && questions[idx].options) || []).length || 4));
           for (let oi = 0; oi < qOpts; oi++) {
-            const bx = cx + numAreaW + 4 + stepX * (oi + 0.5);
+            const bx = cx + numAreaW + 5 + stepX * (oi + 0.5);
             ctx.beginPath();
             ctx.arc(bx, midY, bubbleR, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
-            ctx.strokeStyle = '#334155';
+            ctx.strokeStyle = PINK;
             ctx.lineWidth = 1.4;
             ctx.stroke();
 
-            ctx.font = `700 ${optFontSz}px Inter, system-ui, sans-serif`;
-            ctx.fillStyle = '#64748b';
+            ctx.font = `600 ${optFontSz}px Inter, system-ui, sans-serif`;
+            ctx.fillStyle = PINK;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(optionLetter(oi), bx, midY + 0.5);
@@ -6419,17 +7531,16 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
 
-      // Footer
-      ctx.font = '500 15px Inter, system-ui, sans-serif';
-      ctx.fillStyle = '#64748b';
-      ctx.fillText('KnowledgeVault Custom OMR Sheet (Single Page)', PAD_X, PAGE_H - 42);
+      // Minimal Pink Footer
+      ctx.font = '500 14px Inter, system-ui, sans-serif';
+      ctx.fillStyle = PINK;
+      ctx.fillText('KnowledgeVault OMR Sheet (Single Page)', PAD_X, PAGE_H - 42);
       ctx.textAlign = 'right';
       ctx.fillText(`Total Questions: ${totalQ}`, PAGE_W - PAD_X, PAGE_H - 42);
       ctx.textAlign = 'left';
 
       return canvas;
     }
-
     function openQuestionPaperPrintView(questions, qp) {
       const totalMarks = +(questions.length * (Number(qp.marksPerQuestion) || 1)).toFixed(2);
       const instrLines = String(qp.instructions || '').split('\n').map((l) => l.trim()).filter(Boolean);
@@ -6724,7 +7835,7 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
           <!-- 3. Layout, Formatting & Answer Key Options -->
           <section class="bg-white rounded-2xl border border-emerald-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
             <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Layout &amp; PDF Formatting</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Page Size</label>
                 <select id="qp-size" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
@@ -6754,33 +7865,17 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
                   <option value="stacked" ${qp.optionsLayout === 'stacked' ? 'selected' : ''}>Stacked (A–D)</option>
                 </select>
               </div>
-              <div class="col-span-2 sm:col-span-1">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Answer Key</label>
-                <select id="qp-key-mode" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white outline-none">
-                  <option value="none" ${qp.answerKeyMode === 'none' ? 'selected' : ''}>Paper Only</option>
-                  <option value="key" ${qp.answerKeyMode === 'key' ? 'selected' : ''}>+ Answer Key</option>
-                  <option value="solutions" ${qp.answerKeyMode === 'solutions' ? 'selected' : ''}>+ Key &amp; Solutions</option>
-                </select>
-              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-end">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Watermark Text <span class="font-normal text-slate-400">(Optional)</span></label>
-                <input id="qp-wm" type="text" value="${escapeHtml(qp.watermark)}" placeholder="e.g., CONFIDENTIAL or Academy Name" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-              </div>
-              <div class="pb-1">
-                <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-xl">
-                  <input id="qp-omr-chk" type="checkbox" ${qp.includeOmrSheet ? 'checked' : ''} class="rounded text-emerald-600" />
-                  <span>Include Custom OMR Sheet (Single Page) in PDF</span>
-                </label>
-              </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Watermark Text <span class="font-normal text-slate-400">(Optional)</span></label>
+              <input id="qp-wm" type="text" value="${escapeHtml(qp.watermark)}" placeholder="e.g., CONFIDENTIAL or Academy Name" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-100">
-              <button type="button" id="qp-download-omr-2" ${effectiveCount === 0 ? 'disabled' : ''} class="h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50 disabled:opacity-40 flex items-center justify-center">Download OMR Sheet (1 Page)</button>
-              <button type="button" id="qp-print-btn-2" ${effectiveCount === 0 ? 'disabled' : ''} class="h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 flex items-center justify-center">Print / Save PDF</button>
-              <button type="button" id="qp-download-pdf-2" ${effectiveCount === 0 ? 'disabled' : ''} class="h-11 px-5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white shadow-sm flex items-center justify-center">Download PDF</button>
+              <button type="button" id="qp-download-pdf-2" ${effectiveCount === 0 ? 'disabled' : ''} class="h-11 px-4 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white shadow-sm flex items-center justify-center">Download Question Paper</button>
+              <button type="button" id="qp-download-key-2" ${effectiveCount === 0 ? 'disabled' : ''} class="h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 disabled:opacity-40 flex items-center justify-center">Download Answer Key</button>
+              <button type="button" id="qp-download-omr-2" ${effectiveCount === 0 ? 'disabled' : ''} class="h-11 px-4 rounded-xl text-xs sm:text-sm font-semibold border border-pink-300 bg-pink-50 text-pink-700 hover:bg-pink-100 disabled:opacity-40 flex items-center justify-center">Download OMR Sheet</button>
             </div>
           </section>
         </div>
@@ -6831,9 +7926,6 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
       document.getElementById('qp-cols')?.addEventListener('change', (e) => { qp.columns = Number(e.target.value) || 1; });
       document.getElementById('qp-font')?.addEventListener('change', (e) => { qp.fontSize = e.target.value; });
       document.getElementById('qp-opt-lay')?.addEventListener('change', (e) => { qp.optionsLayout = e.target.value; });
-      document.getElementById('qp-key-mode')?.addEventListener('change', (e) => { qp.answerKeyMode = e.target.value; });
-      document.getElementById('qp-omr-chk')?.addEventListener('change', (e) => { qp.includeOmrSheet = e.target.checked; });
-
       const runDownloadPdf = async () => {
         const prepared = qpBuildPreparedQuestions(qp, pool);
         if (!prepared.length) {
@@ -6843,15 +7935,29 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
         try {
           showToast('Generating Question Paper PDF...', 'info');
           const pages = await renderQuestionPaperToCanvasPages(prepared, qp);
-          if (qp.includeOmrSheet) {
-            pages.push(renderOmrSheetToCanvasPage(prepared, qp));
-          }
           const pdfBlob = buildPdfFromJpegCanvases(pages, qp.pageSize);
           const slug = String(qp.title || 'question-paper').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'question-paper';
           downloadBlobFile(pdfBlob, `${slug}-${qp.examDate || new Date().toISOString().slice(0, 10)}.pdf`);
           showToast(`Question Paper PDF downloaded (${pages.length} page${pages.length === 1 ? '' : 's'})!`, 'success');
         } catch (err) {
           showToast('Failed to generate PDF: ' + (err?.message || 'Unknown error'), 'error');
+        }
+      };
+
+      const runDownloadAnswerKey = () => {
+        const prepared = qpBuildPreparedQuestions(qp, pool);
+        if (!prepared.length) {
+          showToast('Please select at least one question to generate the Answer Key.', 'warning');
+          return;
+        }
+        try {
+          const pages = renderAnswerKeyToCanvasPages(prepared, qp);
+          const pdfBlob = buildPdfFromJpegCanvases(pages, qp.pageSize);
+          const slug = String(qp.title || 'question-paper').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'question-paper';
+          downloadBlobFile(pdfBlob, `${slug}-answer-key-${qp.examDate || new Date().toISOString().slice(0, 10)}.pdf`);
+          showToast(`Answer Key PDF downloaded (${prepared.length} answers)!`, 'success');
+        } catch (err) {
+          showToast('Failed to generate Answer Key PDF: ' + (err?.message || 'Unknown error'), 'error');
         }
       };
 
@@ -6866,24 +7972,15 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
           const pdfBlob = buildPdfFromJpegCanvases([omrCanvas], qp.pageSize);
           const slug = String(qp.title || 'question-paper').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'question-paper';
           downloadBlobFile(pdfBlob, `${slug}-omr-sheet-${qp.examDate || new Date().toISOString().slice(0, 10)}.pdf`);
-          showToast(`Single-page OMR Sheet PDF downloaded (${prepared.length} questions)!`, 'success');
+          showToast(`Single-page pink-ink OMR Sheet downloaded (${prepared.length} questions)!`, 'success');
         } catch (err) {
           showToast('Failed to generate OMR PDF: ' + (err?.message || 'Unknown error'), 'error');
         }
       };
 
-      const runPrintPdf = () => {
-        const prepared = qpBuildPreparedQuestions(qp, pool);
-        if (!prepared.length) {
-          showToast('Please select at least one question first.', 'warning');
-          return;
-        }
-        openQuestionPaperPrintView(prepared, qp);
-      };
-
-      document.getElementById('qp-download-omr-2')?.addEventListener('click', runDownloadOmrOnly);
       document.getElementById('qp-download-pdf-2')?.addEventListener('click', runDownloadPdf);
-      document.getElementById('qp-print-btn-2')?.addEventListener('click', runPrintPdf);
+      document.getElementById('qp-download-key-2')?.addEventListener('click', runDownloadAnswerKey);
+      document.getElementById('qp-download-omr-2')?.addEventListener('click', runDownloadOmrOnly);
     }
 
     // =========================================================================
@@ -6895,6 +7992,9 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
       const dictCount = state.dictionary.length;
       const noteCount = state.notes.length;
       const examCount = state.examHistory.length;
+      const readingCount = (state.mediaLists || []).filter((x) => x.listType === 'reading').length;
+      const watchingCount = (state.mediaLists || []).filter((x) => x.listType === 'watching').length;
+      const listeningCount = (state.mediaLists || []).filter((x) => x.listType === 'listening').length;
       const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
 
       main.innerHTML = `
@@ -6957,6 +8057,9 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
                     <option value="flashcards">Cards — Flashcards (${fcCount})</option>
                     <option value="dictionary">Words — Dictionary (${dictCount})</option>
                     <option value="notepad">Notes — Notepad (${noteCount})</option>
+                    <option value="reading">Reading List (${readingCount})</option>
+                    <option value="watching">Watching List (${watchingCount})</option>
+                    <option value="listening">Listening List (${listeningCount})</option>
                   </select>
                 </div>
                 <div>
@@ -6989,6 +8092,9 @@ Resilience,English,ri-ZIL-yuhns,"लचीलापन","સ્થિતિસ�
                     <option value="flashcards">Flashcards (${fcCount})</option>
                     <option value="dictionary">Dictionary (${dictCount})</option>
                     <option value="notepad">Notepad (${noteCount})</option>
+                    <option value="reading">Reading List (${readingCount})</option>
+                    <option value="watching">Watching List (${watchingCount})</option>
+                    <option value="listening">Listening List (${listeningCount})</option>
                   </select>
                 </div>
                 <div>
@@ -9996,7 +11102,7 @@ Serendipity,English,ser-uhn-DIP-i-tee,"अप्रत्याशित सु�
       }
 
       // Update nav active states for desktop and floating bottom mobile nav
-      const modulePages = ['modules', 'bank', 'flashcards', 'dictionary', 'notepad', 'note_detail', 'bulk', 'question_paper'];
+      const modulePages = ['modules', 'bank', 'flashcards', 'dictionary', 'notepad', 'note_detail', 'bulk', 'question_paper', 'reading_list', 'watching_list', 'listening_list', 'media_detail'];
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         const isActive = btn.dataset.nav === state.currentPage || (btn.dataset.nav === 'modules' && modulePages.includes(state.currentPage));
         if (btn.closest('#mobile-bottom-nav')) {
@@ -10039,6 +11145,10 @@ Serendipity,English,ser-uhn-DIP-i-tee,"अप्रत्याशित सु�
       else if (state.currentPage === 'exam') renderExamPage(main);
       else if (state.currentPage === 'bulk') renderBulkManagePage(main);
       else if (state.currentPage === 'question_paper') renderQuestionPaperPage(main);
+      else if (state.currentPage === 'reading_list') renderMediaListPage(main, 'reading');
+      else if (state.currentPage === 'watching_list') renderMediaListPage(main, 'watching');
+      else if (state.currentPage === 'listening_list') renderMediaListPage(main, 'listening');
+      else if (state.currentPage === 'media_detail') renderMediaDetailPage(main);
       else if (state.currentPage === 'about') renderAboutPage(main);
 
       if (!animate) {
@@ -10241,7 +11351,8 @@ Serendipity,English,ser-uhn-DIP-i-tee,"अप्रत्याशित सु�
         history.back();
       } else {
         if (state.currentPage === 'note_detail') { navigateTo('notepad'); return; }
-        const subMods = ['bank', 'flashcards', 'dictionary', 'notepad', 'bulk', 'question_paper'];
+        if (state.currentPage === 'media_detail') { navigateTo(KV_LIST_META[state.activeMediaListType]?.route || 'modules'); return; }
+        const subMods = ['bank', 'flashcards', 'dictionary', 'notepad', 'bulk', 'question_paper', 'reading_list', 'watching_list', 'listening_list'];
         navigateTo(subMods.includes(state.currentPage) ? 'modules' : 'home');
       }
     });
@@ -10300,6 +11411,10 @@ Serendipity,English,ser-uhn-DIP-i-tee,"अप्रत्याशित सु�
       closeFabMenu();
       openNewNoteFullPage();
     });
+    document.getElementById('fab-add-list').addEventListener('click', () => {
+      closeFabMenu();
+      openMediaItemEditorModal();
+    });
     document.addEventListener('click', (e) => {
       const fab = document.getElementById('fab-container');
       if (fab && !fab.contains(e.target)) closeFabMenu();
@@ -10319,7 +11434,8 @@ Serendipity,English,ser-uhn-DIP-i-tee,"अप्रत्याशित सु�
         [STORAGE_KEYS.FLASHCARDS, 'flashcards', true],
         [STORAGE_KEYS.DICTIONARY, 'dictionary', true],
         [STORAGE_KEYS.NOTES, 'notes', true],
-        [STORAGE_KEYS.FLASHCARD_META, 'flashcardMeta', false]
+        [STORAGE_KEYS.FLASHCARD_META, 'flashcardMeta', false],
+        [STORAGE_KEYS.MEDIA_LISTS, 'mediaLists', true]
       ];
       let changed = false;
       for (const [k, prop, isArr] of pairs) {
