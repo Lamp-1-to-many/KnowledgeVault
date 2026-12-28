@@ -1,25 +1,31 @@
 {
   "name": "KnowledgeVault — Unified Study & Knowledge Suite",
   "short_name": "KnowledgeVault",
-  "description": "Offline-ready MCQs, Flashcards, Multilingual Dictionary, Notepad, Practice Mode, and CBT Mock Test Suite.",
+  "description": "Offline-ready MCQs, Flashcards, Multilingual Dictionary, Notepad, Study Notebooks, List Tracker, and Encrypted Vault & Media ZIP Backup.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f8fafc",
+  "background_color": "#ffffff",
   "theme_color": "#4f46e5",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

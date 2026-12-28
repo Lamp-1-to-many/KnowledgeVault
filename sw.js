@@ -1,10 +1,11 @@
-const CACHE = 'knowledgevault-offline-v3.2.0';
+const CACHE = 'knowledgevault-offline-v3.2.1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (e) => {
