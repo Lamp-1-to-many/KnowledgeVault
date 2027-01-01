@@ -1,5 +1,5 @@
 {
-  "name": "KnowledgeVault — Unified Study & Knowledge Suite",
+  "name": "KnowledgeVault — Offline Study Suite",
   "short_name": "KnowledgeVault",
   "description": "Offline-ready MCQs, Flashcards, Multilingual Dictionary, Notepad, Study Notebooks, List Tracker, and Encrypted Vault & Media ZIP Backup.",
   "start_url": "./index.html",
@@ -7,7 +7,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
+  "theme_color": "#059669",
   "icons": [
     {
       "src": "./icon-192.png",
