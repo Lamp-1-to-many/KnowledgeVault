@@ -1,4 +1,4 @@
-const CACHE = 'knowledgevault-offline-v4.4.0';
+const CACHE = 'knowledgevault-offline-v4.9.0';
 const CORE_ASSETS = [
   './',
   './index.html',
